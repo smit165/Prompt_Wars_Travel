@@ -12,6 +12,8 @@ import PackingChecklist from './components/PackingChecklist.jsx';
 import TripSummary from './components/TripSummary.jsx';
 import LoadingScreen from './components/LoadingScreen.jsx';
 import Footer from './components/Footer.jsx';
+import TravelDetails from './components/TravelDetails.jsx';
+import HotelsSection from './components/HotelsSection.jsx';
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState('preferences');
@@ -153,6 +155,20 @@ export default function App() {
                 initialData={preferences}
                 onSubmit={handleGenerateTrip}
                 isGenerating={isGenerating}
+                onNavigate={setCurrentStep}
+              />
+            )}
+
+            {currentStep === 'travelDetails' && (
+              <TravelDetails
+                onNext={() => {
+                  if (tripData) {
+                    tripData.destinationSuggestions?.length > 0 ? setCurrentStep('suggestions') : setCurrentStep('itinerary');
+                  } else {
+                    setCurrentStep('preferences');
+                  }
+                }}
+                onPrev={() => setCurrentStep('preferences')}
               />
             )}
 
@@ -180,8 +196,19 @@ export default function App() {
                 budget={tripData?.budget || {}}
                 duration={preferences?.duration || tripData?.itinerary?.length || 4}
                 travelersCount={preferences?.travelersCount || 2}
-                onNext={() => setCurrentStep('packing')}
+                onNext={() => setCurrentStep('hotels')}
                 onPrev={() => setCurrentStep('itinerary')}
+              />
+            )}
+
+            {currentStep === 'hotels' && (
+              <HotelsSection
+                hotels={tripData?.hotelRecommendations || []}
+                budgetLevel={preferences?.budgetLevel || 'Mid-range'}
+                currency={tripData?.budget?.currency || 'INR'}
+                destinationName={tripData?.destination?.name || preferences?.selectedDestination || 'Your Destination'}
+                onNext={() => setCurrentStep('packing')}
+                onPrev={() => setCurrentStep('budget')}
               />
             )}
 
@@ -190,7 +217,7 @@ export default function App() {
                 checklist={tripData?.packingChecklist || {}}
                 destinationName={tripData?.destination?.name || preferences?.selectedDestination || 'Your Trip'}
                 onNext={() => setCurrentStep('summary')}
-                onPrev={() => setCurrentStep('budget')}
+                onPrev={() => setCurrentStep('hotels')}
               />
             )}
 

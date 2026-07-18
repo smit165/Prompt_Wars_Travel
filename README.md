@@ -95,9 +95,17 @@ npm run dev
 - **Progress Indicator:** Live visual progress bar (`e.g., 18/24 items packed (75%)`) with automatic state persistence (`localStorage`) across reloads.
 - **Quick Controls:** Check/Uncheck entire categories with one click or reset the list.
 
-### 6. Master Trip Summary Dossier
-- **Download PDF Brochure:** Client-side high-resolution PDF generator (`jspdf` + `html2canvas`) ready for offline printing.
 - **Copy Itinerary:** One-click formatted clipboard export with toast notifications.
+
+### 7. Flight/Train PNR & Boarding Pass Lookup (Simulated)
+- **Check Your Seat Card:** Input any 6–10 character alphanumeric PNR code and toggle between Flight ✈️ or Train 🚆 modes.
+- **Deterministic Simulation (`/api/pnr`):** Uses string-to-integer hashing (not random) so entering the same PNR always returns the exact same airline/train, seat number, boarding gate, and departure details.
+- **Interactive Ticket Stub:** Boarding pass reveals with Framer Motion animations, perforated stub styling, and an honest **"Demo Mode — Simulated for showcase purposes"** badge.
+
+### 8. Budget-Matched Hotel Recommendations
+- **Curated Accommodation Tiering:** AI generates exactly 4 stay recommendations per destination (Budget Hotel, Mid-range Hotel, Boutique Stay, Luxury Resort, or Hostel) matched to your selected budget level.
+- **Best Match Ribbon:** Highlights the ideal stay aligned with your budget preferences, complete with nightly rates, star ratings, amenity chips, and a one-line recommendation reason.
+- **Summary & PDF Integration:** Included seamlessly in the master trip summary dossier and the downloadable PDF brochure.
 
 ---
 

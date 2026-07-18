@@ -115,6 +115,18 @@ JSON SCHEMA REQUIREMENT:
     },
     "totalEstimate": 37000
   },
+  "hotelRecommendations": [
+    {
+      "name": "Hotel Name",
+      "type": "Budget Hotel | Mid-range Hotel | Boutique Stay | Luxury Resort | Hostel",
+      "pricePerNight": 4500,
+      "currency": "INR",
+      "rating": 4.5,
+      "locationArea": "Area/Neighborhood Name",
+      "whyRecommended": "1-liner explaining why this fits the user's budget and vibe perfectly",
+      "amenities": ["WiFi", "Breakfast Included", "Pool"]
+    }
+  ],
   "packingChecklist": {
     "clothing": ["Comfortable walking shoes", "Light breathable cotton shirts", "Evening casual jacket"],
     "documents": ["Passport with 6 months validity", "Travel insurance printout", "Digital hotel vouchers"],
@@ -130,6 +142,7 @@ RULES AND GUIDELINES:
 3. BUDGET BREAKDOWN: Ensure all numbers in budget.breakdown sum exactly to budget.totalEstimate. Make sure estCost values across activities align realistically with the overall budget level (${budgetLevel}).
 4. DESTINATION SUGGESTIONS: Always provide exactly 3 tailored destination suggestions in destinationSuggestions. If the user provided a destination (${targetDestination || 'none specified'}), the suggestions can be alternative or complimentary destinations nearby, while destination and itinerary MUST be for the chosen destination (${targetDestination}). If no destination was specified, make the top suggestion the main "destination" and generate the itinerary for that top suggestion.
 5. PACKING LIST: Ensure each category in packingChecklist has 4-7 specific items relevant to the weather, dates (${startDate || 'flexible'} to ${endDate || 'flexible'}), and planned activities.
+6. HOTEL RECOMMENDATIONS: Generate exactly 4 hotel options in hotelRecommendations per destination, carefully matched to the user's selected budget level (${budgetLevel}). If user picked "Budget", prioritize lower pricePerNight options; if "Luxury", lean toward resorts and high ratings.
 ${isRetry ? '\nSTRICT REMINDER: Your previous response could not be parsed as JSON. Return ONLY valid, well-formed JSON without ANY surrounding text, notes, or backticks!' : ''}`;
 
   const userPrompt = `Generate a comprehensive travel plan with these user preferences:
@@ -257,6 +270,10 @@ export async function generateItinerary(payload, isRetry = false) {
     // Basic structural validation
     if (!parsedData.itinerary || !Array.isArray(parsedData.itinerary) || !parsedData.budget || !parsedData.packingChecklist) {
       throw new Error('AI returned JSON missing essential schema sections (itinerary, budget, or packingChecklist).');
+    }
+
+    if (!parsedData.hotelRecommendations || !Array.isArray(parsedData.hotelRecommendations)) {
+      parsedData.hotelRecommendations = [];
     }
 
     return parsedData;

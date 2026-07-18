@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { generateItinerary } from './services/aiProvider.js';
+import pnrRouter from './routes/pnr.js';
 
 dotenv.config();
 
@@ -15,6 +16,9 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '10mb' }));
+
+// Mount PNR Route
+app.use('/api/pnr', pnrRouter);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

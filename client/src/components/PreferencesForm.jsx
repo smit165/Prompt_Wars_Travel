@@ -37,7 +37,7 @@ const INTERESTS_CHIPS = [
   { id: 'Offbeat', label: 'Offbeat & Hidden Gems', icon: Radio },
 ];
 
-export default function PreferencesForm({ initialData, onSubmit, isGenerating }) {
+export default function PreferencesForm({ initialData, onSubmit, isGenerating, onNavigate }) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     homeCity: initialData?.homeCity || 'Mumbai, India',
@@ -115,6 +115,37 @@ export default function PreferencesForm({ initialData, onSubmit, isGenerating })
           Tell us your travel vibe, group size, and preferences. Our advanced AI concierge will craft a hyper-tailored day-by-day itinerary in seconds.
         </p>
       </div>
+
+      {/* Quick PNR & Tickets Banner */}
+      {onNavigate && (
+        <div className="mb-6 glass-card rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-primary-900/90 via-slate-900 to-indigo-950 text-white border-2 border-accent-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <div className="w-11 h-11 rounded-xl bg-accent-500/20 border border-accent-500/40 flex items-center justify-center text-accent-400 shrink-0">
+              <span className="text-lg">✈️/🚆</span>
+            </div>
+            <div>
+              <div className="flex items-center justify-center sm:justify-start gap-2">
+                <h4 className="font-display font-extrabold text-sm sm:text-base text-white">
+                  Have a Flight ✈️ or Train 🚆 PNR / Boarding Pass?
+                </h4>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider border border-amber-500/30">
+                  New Feature
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Look up seat assignment, platform number, boarding gate & live ticket status instantly.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('travelDetails')}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-accent-500 to-sunset-500 hover:from-accent-600 hover:to-sunset-600 font-bold text-xs text-white shadow-md transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Check Flight / Train PNR →</span>
+          </button>
+        </div>
+      )}
 
       {/* Main Glass Form Card */}
       <div className="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden transition-all duration-300">

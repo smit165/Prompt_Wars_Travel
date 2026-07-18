@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Compass, Sparkles, Sun, Moon, MapPin, Calendar, DollarSign, CheckSquare, FileText, Menu, X } from 'lucide-react';
+import { Compass, Sparkles, Sun, Moon, MapPin, Calendar, DollarSign, CheckSquare, FileText, Menu, X, Ticket, Building2 } from 'lucide-react';
 
 const STEPS = [
   { id: 'preferences', label: 'Preferences', icon: Compass },
+  { id: 'travelDetails', label: 'Flight/Train PNR', icon: Ticket },
   { id: 'suggestions', label: 'Destination', icon: MapPin },
   { id: 'itinerary', label: 'Itinerary', icon: Calendar },
   { id: 'budget', label: 'Budget', icon: DollarSign },
+  { id: 'hotels', label: 'Hotels', icon: Building2 },
   { id: 'packing', label: 'Packing', icon: CheckSquare },
   { id: 'summary', label: 'Summary', icon: FileText }
 ];
@@ -15,9 +17,9 @@ export default function Navbar({ currentStep, onStepChange, isDarkMode, onToggle
 
   // Determine highest accessible step index if data exists
   const canAccessStep = (stepId) => {
-    if (stepId === 'preferences') return true;
+    if (stepId === 'preferences' || stepId === 'travelDetails') return true;
     if (stepId === 'suggestions' && hasData) return true;
-    if (['itinerary', 'budget', 'packing', 'summary'].includes(stepId) && hasData) return true;
+    if (['itinerary', 'budget', 'hotels', 'packing', 'summary'].includes(stepId) && hasData) return true;
     return false;
   };
 
