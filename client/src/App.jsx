@@ -56,7 +56,8 @@ export default function App() {
     setPreferences(targetPayload);
 
     try {
-      const response = await fetch('http://localhost:5000/api/generate-trip', {
+      const apiBase = import.meta.env.PROD ? '' : 'http://localhost:5000';
+      const response = await fetch(`${apiBase}/api/generate-trip`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(targetPayload)

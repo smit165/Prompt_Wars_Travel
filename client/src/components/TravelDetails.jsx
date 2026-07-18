@@ -21,7 +21,8 @@ export default function TravelDetails({ onNext, onPrev }) {
     setResult(null);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/pnr/${encodeURIComponent(pnrInput.trim())}?type=${transportType}`);
+      const apiBase = import.meta.env.PROD ? '' : 'http://localhost:5000';
+      const response = await fetch(`${apiBase}/api/pnr/${encodeURIComponent(pnrInput.trim())}?type=${transportType}`);
       const data = await response.json();
 
       if (!response.ok || !data.success) {

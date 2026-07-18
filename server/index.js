@@ -51,9 +51,13 @@ app.post('/api/generate-trip', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`✈️  TripCraft AI Server running on http://localhost:${PORT}`);
-  console.log(`🤖 Active AI Provider: ${(process.env.AI_PROVIDER || 'gemini').toUpperCase()}`);
-  console.log(`======================================================\n`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n======================================================`);
+    console.log(`✈️  TripCraft AI Server running on http://localhost:${PORT}`);
+    console.log(`🤖 Active AI Provider: ${(process.env.AI_PROVIDER || 'gemini').toUpperCase()}`);
+    console.log(`======================================================\n`);
+  });
+}
+
+export default app;
